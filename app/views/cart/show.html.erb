@@ -1,10 +1,6 @@
 <div class="container py-5">
   <h1 class="mb-4">Your Shopping Cart</h1>
 
-  <% if notice.present? %>
-    <div class="alert alert-success"><%= notice %></div>
-  <% end %>
-
   <% if @products.any? %>
     <table class="table table-bordered align-middle">
       <thead>
