@@ -19,5 +19,11 @@
   },
   "browserslist": [
     "defaults"
-  ]
+  ],
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  },
+  "allowScripts": {
+    "cypress@16.5.0": true
+  }
 }
