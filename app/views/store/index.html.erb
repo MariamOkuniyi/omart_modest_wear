@@ -1,3 +1,21 @@
+<!-- Breadcrumb navigation for category-filtered products -->
+<% if params[:category_id].present? %>
+  <% selected_category = @categories.find { |category| category.id.to_s == params[:category_id].to_s } %>
+
+  <% if selected_category %>
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <%= link_to "Home", root_path %>
+        </li>
+
+        <li class="breadcrumb-item active" aria-current="page">
+          <%= selected_category.name %>
+        </li>
+      </ol>
+    </nav>
+  <% end %>
+<% end %>
 <div class="container py-5">
   <div class="text-center mb-5">
     <h1>Welcome to Omart Modest Wear</h1>
