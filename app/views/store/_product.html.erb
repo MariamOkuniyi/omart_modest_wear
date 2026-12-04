@@ -3,7 +3,7 @@
 
     <!-- Display the uploaded product image -->
     <% if product.image.attached? %>
-      <%= image_tag product.image,
+      <%= image_tag product.image.variant(resize_to_limit: [300, 300]),
           class: "card-img-top",
           alt: product.name,
           style: "height: 250px; object-fit: contain;" %>
