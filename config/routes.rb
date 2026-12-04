@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
-  resource :addresses, only: [:edit, :update], path: "addresses"
-  resources :orders, only: [:show]
-  resources :products, only: [:show]
+  resource :addresses, only: [ :edit, :update ], path: "addresses"
+  resources :orders, only: [ :show ]
+  resources :products, only: [ :show ]
 
   devise_for :users
   get "checkout", to: "checkout#new", as: :checkout

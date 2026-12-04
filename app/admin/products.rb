@@ -1,5 +1,4 @@
 ActiveAdmin.register Product do
-
   # Prevent ActiveAdmin from generating unsupported image attachment filters.
   remove_filter :image_attachment
   remove_filter :image_blob

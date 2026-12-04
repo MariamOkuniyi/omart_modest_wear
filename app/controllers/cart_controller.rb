@@ -16,7 +16,7 @@ class CartController < ApplicationController
     redirect_to cart_path, notice: "#{product.name} added to cart!"
   end
 
-    # Update the quantity of a product in the shopping cart.
+  # Update the quantity of a product in the shopping cart.
   def update
     product = Product.find(params[:product_id])
     product_id = product.id.to_s

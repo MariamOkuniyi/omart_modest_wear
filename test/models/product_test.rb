@@ -32,7 +32,7 @@ class ProductTest < ActiveSupport::TestCase
                   "must be smaller than 5 MB"
   end
 
-    # Verify that a product cannot be saved without a name.
+  # Verify that a product cannot be saved without a name.
   test "requires a product name" do
     product = Product.new(
       name: "",
@@ -47,7 +47,7 @@ class ProductTest < ActiveSupport::TestCase
     assert_includes product.errors[:name], "can't be blank"
   end
 
-    # Verify that every product must have a description.
+  # Verify that every product must have a description.
   test "requires a product description" do
     product = Product.new(
       name: "Classic Black Abaya",
@@ -62,7 +62,7 @@ class ProductTest < ActiveSupport::TestCase
     assert_includes product.errors[:description], "can't be blank"
   end
 
-    # Verify that a product cannot have a negative price.
+  # Verify that a product cannot have a negative price.
   test "rejects negative product prices" do
     product = Product.new(
       name: "Classic Black Abaya",
@@ -78,7 +78,7 @@ class ProductTest < ActiveSupport::TestCase
                     "must be greater than or equal to 0"
   end
 
-    # Verify that stock quantity cannot be negative.
+  # Verify that stock quantity cannot be negative.
   test "rejects negative stock quantities" do
     product = Product.new(
       name: "Classic Black Abaya",
@@ -94,7 +94,7 @@ class ProductTest < ActiveSupport::TestCase
                     "must be greater than or equal to 0"
   end
 
-    # Verify that sale status must be true or false.
+  # Verify that sale status must be true or false.
   test "requires a valid sale status" do
     product = Product.new(
       name: "Classic Black Abaya",
