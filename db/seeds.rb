@@ -57,3 +57,64 @@ provinces.each do |code, (name, tax_rate)|
 end
 
 puts "13 Canadian provinces and territories seeded successfully."
+
+# Seed 90 realistic modest-fashion products.
+# Works in development, test, and production without Faker.
+# Uses find_or_create_by! to avoid duplicate product records.
+
+colors = [
+  "Midnight Blue", "Dusty Rose", "Sage Green",
+  "Mocha", "Emerald", "Champagne", "Olive",
+  "Burgundy", "Soft Lilac", "Charcoal",
+  "Sand Beige", "Ivory", "Terracotta",
+  "Slate Grey", "Chocolate", "Blush Pink",
+  "Forest Green", "Deep Plum"
+]
+
+catalogue = {
+  "Abayas" => {
+    styles: ["Everyday Abaya", "Embroidered Abaya", "Open-Front Abaya"],
+    description: "A beautifully designed modest abaya with a comfortable, flowing silhouette, perfect for everyday wear and special occasions.",
+    prices: [59.99, 79.99, 99.99, 119.99]
+  },
+  "Hijabs" => {
+    styles: ["Chiffon Hijab", "Jersey Hijab", "Modal Hijab"],
+    description: "A soft, breathable hijab designed for comfortable styling, with elegant draping and versatile everyday wear.",
+    prices: [14.99, 19.99, 24.99, 29.99]
+  },
+  "Modest Dresses" => {
+    styles: ["Maxi Dress", "Pleated Dress", "A-Line Dress"],
+    description: "An elegant full-length modest dress featuring a relaxed fit, graceful movement, and a timeless feminine design.",
+    prices: [49.99, 69.99, 89.99, 109.99]
+  },
+  "Two-Piece Sets" => {
+    styles: ["Linen Co-ord Set", "Tunic and Trouser Set", "Relaxed Two-Piece Set"],
+    description: "A coordinated modest outfit featuring a comfortable top and matching trousers, ideal for effortless everyday styling.",
+    prices: [59.99, 74.99, 89.99, 99.99]
+  },
+  "Accessories" => {
+    styles: ["Hijab Brooch", "Scarf Ring", "Hijab Undercap"],
+    description: "A stylish and practical modest-fashion accessory designed to complement your hijab and complete your outfit.",
+    prices: [7.99, 9.99, 12.99, 16.99]
+  }
+}
+
+catalogue.each do |category_name, details|
+  category = Category.find_by!(name: category_name)
+
+  colors.each_with_index do |color, index|
+    style = details[:styles][index % details[:styles].length]
+    product_name = "#{color} #{style}"
+
+    Product.find_or_create_by!(name: product_name) do |product|
+      product.category = category
+      product.description = details[:description]
+      product.price = details[:prices][index % details[:prices].length]
+      product.stock_quantity = 20
+      product.on_sale = false
+    end
+  end
+end
+
+puts "Total products after seeding: #{Product.count}"
+puts "Total categories: #{Category.count}"
