@@ -59,6 +59,10 @@
 
         <% if user_signed_in? %>
 
+            <%= link_to "My Orders",
+                orders_path,
+                class: "btn btn-outline-dark" %>
+
           <span class="navbar-text text-center">
             <%= current_user.email %>
           </span>

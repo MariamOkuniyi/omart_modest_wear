@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resource :addresses, only: [ :edit, :update ], path: "addresses"
-  resources :orders, only: [ :show ]
+  resources :orders, only: [ :index, :show ]
   resources :products, only: [ :show ]
 
   devise_for :users
