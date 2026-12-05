@@ -49,3 +49,7 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Ignore Cypress end-to-end testing files and generated artifacts.
+/cypress/
+/cypress.config.js

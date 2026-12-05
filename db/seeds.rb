@@ -20,7 +20,9 @@ products = [
 ]
 
 products.each do |name, category_name, description, price, stock|
-  category = Category.find_by!(name: category_name)
+  category = Category.find_or_create_by!(name: category_name) do |new_category|
+    new_category.description = "Explore our collection of #{category_name.downcase} at Omart Modest Wear."
+end
 
   Product.find_or_create_by!(name: name) do |product|
     product.category = category
