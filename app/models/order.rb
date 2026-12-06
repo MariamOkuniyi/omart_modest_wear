@@ -4,7 +4,7 @@ class Order < ApplicationRecord
   has_many :products, through: :order_items
 
   def self.ransackable_associations(auth_object = nil)
-    ["order_items", "products", "user"]
+    [ "order_items", "products", "user" ]
   end
 
   def self.ransackable_attributes(auth_object = nil)

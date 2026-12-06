@@ -8,7 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 products = [
-  ["Classic Black Abaya", "Abayas", "An elegant, comfortable black abaya suitable for everyday wear.", 79.99, 15],
+  [ "Classic Black Abaya", "Abayas", "An elegant, comfortable black abaya suitable for everyday wear.", 79.99, 15 ],
   [ "Everyday Navy Abaya", "Abayas", "Comfortable navy abaya with a relaxed fit for everyday wear.", 69.99, 12 ],
   [ "Embroidered Occasion Abaya", "Abayas", "Elegant abaya with delicate embroidery for special occasions.", 109.99, 8 ],
   [ "Premium Chiffon Hijab", "Hijabs", "Lightweight chiffon hijab with a soft flowing finish.", 19.99, 30 ],
@@ -74,29 +74,29 @@ colors = [
 
 catalogue = {
   "Abayas" => {
-    styles: ["Everyday Abaya", "Embroidered Abaya", "Open-Front Abaya"],
+    styles: [ "Everyday Abaya", "Embroidered Abaya", "Open-Front Abaya" ],
     description: "A beautifully designed modest abaya with a comfortable, flowing silhouette, perfect for everyday wear and special occasions.",
-    prices: [59.99, 79.99, 99.99, 119.99]
+    prices: [ 59.99, 79.99, 99.99, 119.99 ]
   },
   "Hijabs" => {
-    styles: ["Chiffon Hijab", "Jersey Hijab", "Modal Hijab"],
+    styles: [ "Chiffon Hijab", "Jersey Hijab", "Modal Hijab" ],
     description: "A soft, breathable hijab designed for comfortable styling, with elegant draping and versatile everyday wear.",
-    prices: [14.99, 19.99, 24.99, 29.99]
+    prices: [ 14.99, 19.99, 24.99, 29.99 ]
   },
   "Modest Dresses" => {
-    styles: ["Maxi Dress", "Pleated Dress", "A-Line Dress"],
+    styles: [ "Maxi Dress", "Pleated Dress", "A-Line Dress" ],
     description: "An elegant full-length modest dress featuring a relaxed fit, graceful movement, and a timeless feminine design.",
-    prices: [49.99, 69.99, 89.99, 109.99]
+    prices: [ 49.99, 69.99, 89.99, 109.99 ]
   },
   "Two-Piece Sets" => {
-    styles: ["Linen Co-ord Set", "Tunic and Trouser Set", "Relaxed Two-Piece Set"],
+    styles: [ "Linen Co-ord Set", "Tunic and Trouser Set", "Relaxed Two-Piece Set" ],
     description: "A coordinated modest outfit featuring a comfortable top and matching trousers, ideal for effortless everyday styling.",
-    prices: [59.99, 74.99, 89.99, 99.99]
+    prices: [ 59.99, 74.99, 89.99, 99.99 ]
   },
   "Accessories" => {
-    styles: ["Hijab Brooch", "Scarf Ring", "Hijab Undercap"],
+    styles: [ "Hijab Brooch", "Scarf Ring", "Hijab Undercap" ],
     description: "A stylish and practical modest-fashion accessory designed to complement your hijab and complete your outfit.",
-    prices: [7.99, 9.99, 12.99, 16.99]
+    prices: [ 7.99, 9.99, 12.99, 16.99 ]
   }
 }
 
