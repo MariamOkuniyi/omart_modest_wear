@@ -8,6 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 products = [
+  ["Classic Black Abaya", "Abayas", "An elegant, comfortable black abaya suitable for everyday wear.", 79.99, 15],
   [ "Everyday Navy Abaya", "Abayas", "Comfortable navy abaya with a relaxed fit for everyday wear.", 69.99, 12 ],
   [ "Embroidered Occasion Abaya", "Abayas", "Elegant abaya with delicate embroidery for special occasions.", 109.99, 8 ],
   [ "Premium Chiffon Hijab", "Hijabs", "Lightweight chiffon hijab with a soft flowing finish.", 19.99, 30 ],
