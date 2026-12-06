@@ -1,0 +1,83 @@
+<!-- Breadcrumb navigation for category-filtered products -->
+<% if params[:category_id].present? %>
+  <% selected_category = @categories.find { |category| category.id.to_s == params[:category_id].to_s } %>
+
+  <% if selected_category %>
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <%= link_to "Home", root_path %>
+        </li>
+
+        <li class="breadcrumb-item active" aria-current="page">
+          <%= selected_category.name %>
+        </li>
+      </ol>
+    </nav>
+  <% end %>
+<% end %>
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1>Welcome to Omart Modest Wear</h1>
+    <p class="lead">
+      Discover elegant, affordable and comfortable modest fashion.
+    </p>
+  </div>
+
+  <h2 class="mb-4">Shop Our Collection</h2>
+  <!-- Category Navigation -->
+<div class="mb-4">
+  <h5>Browse by Category</h5>
+
+  <div class="d-flex flex-wrap gap-2">
+
+    <%= link_to "All Products",
+        root_path,
+        class: "btn btn-outline-dark" %>
+
+    <% @categories.each do |category| %>
+      <%= link_to category.name,
+          root_path(category_id: category.id),
+          class: "btn btn-outline-dark" %>
+    <% end %>
+
+  </div>
+</div>
+  <%= form_with url: root_path, method: :get, local: true, class: "row g-3 mb-4" do |form| %>
+  <div class="col-md-5">
+    <%= form.text_field :search,
+        value: params[:search],
+        placeholder: "Search products...",
+        class: "form-control" %>
+  </div>
+
+  <div class="col-md-4">
+    <%= form.select :category_id,
+        options_from_collection_for_select(@categories, :id, :name, params[:category_id]),
+        { include_blank: "All Categories" },
+        { class: "form-select" } %>
+  </div>
+
+  <div class="col-md-3">
+    <%= form.submit "Search Products", class: "btn btn-dark w-100" %>
+  </div>
+<% end %>
+
+    <!-- Display product cards using a reusable Rails partial -->
+  <div class="row g-4">
+    <%= render partial: "product", collection: @products %>
+  </div>
+
+  <% if @products.empty? %>
+    <p class="text-center mt-4">
+      No products available yet.
+    </p>
+  <% end %>
+
+  <!-- Pagination navigation -->
+<div class="d-flex justify-content-center mt-4 mb-4">
+  <div class="d-flex align-items-center gap-3">
+    <%= paginate @products %>
+  </div>
+</div>
+</div>
